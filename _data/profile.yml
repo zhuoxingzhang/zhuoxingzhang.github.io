@@ -4,7 +4,7 @@
 
 name: Zhuoxing Zhang
 pronouns: he/him
-title: PhD Candidate in Computer Science
+title: PhD in Computer Science
 affiliation: University of Auckland
 department: School of Computer Science
 location: Auckland, New Zealand
@@ -22,8 +22,8 @@ tagline: Relational databases by day, system-log detective by night.
 # Each paragraph is a separate list item.
 about:
   - >-
-    I'm a PhD candidate in Computer Science at the University of Auckland. I
-    work on two puzzles: how to design relational databases that stay correct
+    I recently completed my PhD in Computer Science at the University of
+    Auckland. I work on two puzzles: how to design relational databases that stay correct
     without costing a fortune to update, and how to catch the anomalies hiding
     in system logs.
   - >-

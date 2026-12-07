@@ -14,6 +14,11 @@
 
 - date: 2026
   text: >-
+    I've successfully defended my <strong>PhD thesis</strong> at the University
+    of Auckland!
+
+- date: 2026
+  text: >-
     <em>A Graph-based File-level Anomaly Detection Framework for System
     Logs</em> has been accepted to <strong>EAAI</strong>.
 
