@@ -309,6 +309,54 @@ a {
     var(--wave-down) 0 100% / 80px var(--wave-h) repeat-x;
 }
 
+/* On a wide screen, covering the banner's width would blow the photo up until
+   only his shirt is left in this short strip. Here the photo is sized to a
+   fixed height instead, so his head always clears the top edge, and set to
+   the right of the text column. Its left edge fades into a gradient taken
+   from the photo's own rows (sky, the glow at the horizon, the sea, the dark
+   hills), sized and pinned the same way so the horizon runs straight on. */
+@media (min-width: 64rem) {
+  .hero--photo {
+    --ph: 46rem;
+    /* Where his head goes: right of the column, or as far right as fits. */
+    --him-x: min(100% - 7rem, 50% + var(--wrap) / 2 + 9rem);
+  }
+  .hero-photo {
+    background:
+      linear-gradient(180deg,
+        #004498 0%, #0251a3 10%, #1560ad 20%, #2c6fb6 30%, #4681be 40%,
+        #6798c5 50%, #8fafba 60%, #98aaa2 64%, #848480 69%, #41607d 71%,
+        #163450 74%, #1d1d15 78%, #0d0a05 84%, #020304 90%)
+        center calc(100% - 3px) / 100% var(--ph) no-repeat,
+      #004498;
+  }
+  .hero-photo::before,
+  .hero-photo::after {
+    content: "";
+    position: absolute;
+  }
+  .hero-photo::before {
+    bottom: 3px;
+    height: var(--ph);
+    aspect-ratio: 3 / 2;
+    /* His head is 46% of the way across the frame. */
+    left: calc(var(--him-x) - var(--ph) * 1.5 * .46);
+    background: var(--photo) center / cover no-repeat;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 28%, #000 88%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 28%, #000 88%, transparent);
+  }
+  .hero-photo::after {
+    inset: 0;
+    background: linear-gradient(90deg, rgba(6, 18, 52, .5), rgba(6, 18, 52, .28) 55%, rgba(6, 18, 52, .06) 85%);
+  }
+}
+/* Just above the breakpoint his head would land on the moon and the pink
+   sparkle. */
+@media (min-width: 64rem) and (max-width: 76.5rem) {
+  .hero--photo .moon,
+  .hero--photo .t2 { display: none; }
+}
+
 .hero-sky {
   position: absolute;
   inset: 0 0 var(--wave-h);
@@ -423,6 +471,7 @@ a {
   font-weight: 600;
   font-size: 1.15rem;
   line-height: 1.25;
+  white-space: nowrap;
   color: var(--on-color);
   background: var(--cream);
   border: 3px solid var(--line);
@@ -1240,6 +1289,10 @@ a {
 /* The smallest phones (320px): every pixel of card padding is a pixel the
    justified text cannot use, and at this width it needs all it can get. */
 @media (max-width: 22.5rem) {
+  /* Room for the speech bubble on one line beside the portrait. */
+  .hero-portrait { width: 6.25rem; }
+  .greeting { font-size: .95rem; padding: .4rem .8rem .45rem; }
+
   .prose,
   .interests-card,
   .news-card { padding-left: .9rem; padding-right: .9rem; }
