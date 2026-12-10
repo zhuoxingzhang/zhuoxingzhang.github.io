@@ -50,21 +50,26 @@
   </footer>
 
   <script>
-    // Restore the contact address. It ships reversed (see _includes/email.html)
+    // Restore the email address. It ships reversed (see _includes/email.html)
     // so that the markup a harvester downloads holds no usable address; the
     // " [at] " fallback in the markup is what shows if this never runs.
     //
-    // A <wbr> after the @ gives a narrow screen somewhere sensible to wrap,
-    // instead of splitting the domain mid-word. It adds nothing to a copy.
+    // A labelled link keeps its label and gets the address as its tooltip.
+    // Where the address itself shows, a <wbr> after the @ gives a narrow
+    // screen somewhere sensible to wrap. It adds nothing to a copy.
     (function () {
       var els = document.querySelectorAll('a[data-mail]');
       for (var i = 0; i < els.length; i++) {
         var addr = els[i].getAttribute('data-mail').split('').reverse().join('');
-        var at = addr.indexOf('@') + 1;
-        var t = els[i].querySelector('.mail-text') || els[i];
-        t.textContent = addr.slice(0, at);
-        t.appendChild(document.createElement('wbr'));
-        t.appendChild(document.createTextNode(addr.slice(at)));
+        var t = els[i].querySelector('.mail-text');
+        if (t) {
+          var at = addr.indexOf('@') + 1;
+          t.textContent = addr.slice(0, at);
+          t.appendChild(document.createElement('wbr'));
+          t.appendChild(document.createTextNode(addr.slice(at)));
+        } else {
+          els[i].title = addr;
+        }
         els[i].href = 'mailto:' + addr;
         els[i].removeAttribute('data-mail');
       }
@@ -75,7 +80,7 @@
     // Deliberately not an IntersectionObserver watching a band across the
     // middle of the viewport: clicking a nav link parks that section's top near
     // the top of the viewport, so any section shorter than the distance down to
-    // the band never reaches it. News and Contact are short enough that they
+    // the band never reaches it. News is short enough that it
     // never would, and the tall Publications block behind the band kept the
     // highlight instead.
     //
@@ -99,7 +104,7 @@
       // neighbour stays whole beside it and the next one shows to its right,
       // so either direction is one tap away, never a swipe. The first link has
       // no neighbour and parks first; near the end the browser clamps the
-      // scroll, so Contact lands flush right with the others lined up before
+      // scroll, so the last link lands flush right with the others lined up before
       // it. Nudging just enough to reveal was tried first and rejected — it
       // left the neighbours cut off at the edges.
       //

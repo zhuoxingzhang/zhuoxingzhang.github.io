@@ -62,8 +62,6 @@
   --lilac:  #cbb6ff;  --lilac-deep:  #8f6cf0;
   --peach:  #ffc49e;  --peach-deep:  #f2874a;
   --orange: #ffb561;
-  --air-red:  #ff6f7f;
-  --air-blue: #4f8ff7;
 
   --font-display: "Fredoka Variable", "Fredoka", ui-rounded, "Arial Rounded MT Bold",
                   system-ui, sans-serif;
@@ -78,7 +76,6 @@
      (the footer's upper edge). Used as masks so the colour stays a token. */
   --wave-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0H80V10C70 16.5 50 16.5 40 10S10 3.5 0 10Z'/%3E%3C/svg%3E");
   --wave-up:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20H80V10C70 3.5 50 3.5 40 10S10 16.5 0 10Z'/%3E%3C/svg%3E");
-  --postmark:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 64' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='100' cy='32' r='28'/%3E%3Ccircle cx='100' cy='32' r='20' stroke-dasharray='3 4'/%3E%3Cpath d='M2 20q8-6 16 0t16 0 16 0 16 0M2 32q8-6 16 0t16 0 16 0 16 0M2 44q8-6 16 0t16 0 16 0 16 0'/%3E%3C/svg%3E");
 }
 
 @media (prefers-color-scheme: dark) {
@@ -204,51 +201,31 @@ a {
 .prose p,
 .interest p,
 .news li span,
-.postcard-body,
 .pub-authors {
   text-align: justify;
   text-justify: inter-word;
 }
 
 /* A narrow line holds too few words to absorb the slack between them — that is
-   what opens rivers. Hyphenation gives the slack somewhere to go. Needs lang
-   on <html>. Do not add text-wrap: pretty here: licensed to replan the
-   paragraph, the engine trades hyphens away for space and the gaps get worse.
-
-   The postcard's message is narrow at every width — half a card on a desktop
-   leaves it about 45 characters — so it hyphenates everywhere; the rest only
-   once the phone narrows them too.
+   what opens rivers. Hyphenation gives the slack somewhere to go, once the
+   phone narrows the columns. Needs lang on <html>. Do not add text-wrap:
+   pretty here: licensed to replan the paragraph, the engine trades hyphens
+   away for space and the gaps get worse.
 
    Author lists are the exception: they are people's names, and breaking one
    across a line ("Zhuox-ing") reads worse than an uneven edge. */
-.postcard-body {
-  -webkit-hyphens: auto;
-  hyphens: auto;
-  -webkit-hyphenate-limit-chars: 5 2 2;
-  hyphenate-limit-chars: 5 2 2;
-}
 .nb { white-space: nowrap; }
 
 @media (max-width: 40rem) {
   .prose p,
   .interest p,
-  .news li span,
-  .postcard-body {
+  .news li span {
     -webkit-hyphens: auto;
     hyphens: auto;
     -webkit-hyphenate-limit-chars: 5 2 2;
     hyphenate-limit-chars: 5 2 2;
   }
   .pub-authors { text-align: left; }
-
-  /* The postcard is the narrowest measure on the page. Its paragraph also
-     carries its own &shy; break points (index.html), since hyphens: auto only
-     fires where the engine ships an English dictionary; the lower floor here
-     keeps any of them from being refused. */
-  .postcard-body {
-    -webkit-hyphenate-limit-chars: 4 2 2;
-    hyphenate-limit-chars: 4 2 2;
-  }
 }
 
 
@@ -594,7 +571,18 @@ a {
 .hero-links li:nth-child(6n+4) a { --c: var(--mint); }
 .hero-links li:nth-child(6n+5) a { --c: var(--lilac); }
 .hero-links li:nth-child(6n+6) a { --c: var(--peach); }
-.hero-links a.is-cv { --c: var(--cream); }
+/* CV and email are not profiles: they stay cream wherever they fall in the
+   colour cycle. The li in the selector matches the cycle's weight. */
+.hero-links li a.is-cv,
+.hero-links li a.is-mail { --c: var(--cream); }
+/* The envelope doodle sits in front of the label. */
+.hero-links a.is-mail {
+  --c-deep: var(--pink);
+  gap: .4rem;
+  padding-left: .7rem;
+  cursor: pointer;
+}
+.hero-links a.is-mail .doodle { width: 1.35rem; height: 1.35rem; flex: none; }
 .hero-links a:hover  { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--night-shadow); }
 .hero-links a:active { transform: translate(2px, 2px);   box-shadow: 1px 1px 0 var(--night-shadow); }
 
@@ -679,7 +667,6 @@ a {
 .sec--research { --c: var(--yellow); }
 .sec--news     { --c: var(--pink); }
 .sec--papers   { --c: var(--mint); }
-.sec--contact  { --c: var(--lilac); }
 
 .sec-head {
   display: flex;
@@ -993,172 +980,6 @@ a {
 
 
 /* ==========================================================================
-   Contact — a postcard
-   ========================================================================== */
-.postcard {
-  padding: 10px;
-  background: repeating-linear-gradient(-45deg,
-    var(--air-red) 0 14px, var(--card) 14px 28px,
-    var(--air-blue) 28px 42px, var(--card) 42px 56px);
-  border: 3px solid var(--line);
-  border-radius: 22px;
-  box-shadow: 6px 6px 0 var(--shadow);
-}
-.contact {
-  --stamp-w: 70px;
-  --stamp-h: 80px;
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  padding: 1.4rem 1.75rem 1.6rem;
-  background: var(--card);
-  border: 2.5px solid var(--line);
-  border-radius: 13px;
-}
-
-/* The stamp: perforated by a mask, then outlined by drop-shadows that follow
-   the perforations. Its size must stay a multiple of the 10px perforation
-   pitch or the holes stop landing on the edges. */
-.stamp {
-  position: absolute;
-  top: 1.2rem;
-  right: 1.5rem;
-  width: var(--stamp-w);
-  height: var(--stamp-h);
-  transform: rotate(5deg);
-  filter:
-    drop-shadow(1.5px 0 0 var(--line)) drop-shadow(-1.5px 0 0 var(--line))
-    drop-shadow(0 1.5px 0 var(--line)) drop-shadow(0 -1.5px 0 var(--line))
-    drop-shadow(3px 3px 0 var(--shadow));
-}
-.stamp::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--cream);
-  -webkit-mask:
-    radial-gradient(circle, transparent 3px, #000 3.4px) -5px -5px / 10px 10px,
-    linear-gradient(#000 0 0) center / calc(100% - 10px) calc(100% - 10px) no-repeat;
-  mask:
-    radial-gradient(circle, transparent 3px, #000 3.4px) -5px -5px / 10px 10px,
-    linear-gradient(#000 0 0) center / calc(100% - 10px) calc(100% - 10px) no-repeat;
-}
-.stamp-art {
-  position: absolute;
-  inset: 7px;
-  display: grid;
-  place-items: center;
-  color: var(--on-color);
-  background: var(--night);
-  border: 2px solid var(--line);
-  border-radius: 3px;
-}
-.stamp-art .doodle { width: 62%; height: auto; }
-.stamp-mark {
-  position: absolute;
-  right: 4px;
-  bottom: 2px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: .62rem;
-  letter-spacing: .06em;
-  color: var(--on-night);
-}
-/* Cancelled by a postmark, which overlaps the stamp's left edge. */
-.contact::after {
-  content: "";
-  position: absolute;
-  top: calc(1.2rem + 14px);
-  right: calc(1.5rem + var(--stamp-w) - 36px);
-  width: 84px;
-  height: 41px;
-  background: var(--text-soft);
-  opacity: .5;
-  -webkit-mask: var(--postmark) center / contain no-repeat;
-  mask: var(--postmark) center / contain no-repeat;
-  transform: rotate(-8deg);
-  pointer-events: none;
-}
-
-.postcard-msg { padding-right: 1.75rem; }
-.postcard-label {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: .78rem;
-  letter-spacing: .28em;
-  text-transform: uppercase;
-  color: var(--text-soft);
-}
-.postcard-hello {
-  margin-top: .3rem;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.6rem;
-  line-height: 1.2;
-}
-.postcard-body { margin-top: .7rem; }
-.postcard-sign {
-  margin-top: .7rem;
-  text-align: right;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.2rem;
-  color: var(--text-soft);
-}
-
-/* The address side: the stamp sits at its top, the address below it on
-   ruled lines. */
-.postcard-addr {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding-top: calc(var(--stamp-h) + .9rem);
-  padding-left: 1.75rem;
-  border-left: 2.5px dashed var(--rule);
-}
-
-/* An address carries no spaces to break at. The script inserts a <wbr> after
-   the @; anywhere is the last resort for a screen too narrow even for half. */
-.contact-mail {
-  display: inline-flex;
-  align-items: center;
-  gap: .45rem;
-  max-width: 100%;
-  padding: .4rem 1rem .4rem .5rem;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.05rem;
-  line-height: 1.2;
-  color: var(--on-color);
-  text-decoration: none;
-  cursor: pointer;
-  background: var(--pink);
-  border: 2.5px solid var(--line);
-  border-radius: 20px;
-  box-shadow: 3px 3px 0 var(--shadow);
-  transition: transform .15s ease, box-shadow .15s ease;
-  --c-deep: var(--pink-deep);
-}
-.contact-mail .doodle { width: 1.75rem; height: 1.75rem; flex: none; }
-.contact-mail .mail-text { min-width: 0; overflow-wrap: anywhere; }
-.contact-mail:hover  { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--shadow); }
-.contact-mail:active { transform: translate(2px, 2px);   box-shadow: 1px 1px 0 var(--shadow); }
-
-.contact-addr {
-  align-self: stretch;
-  margin-top: 1rem;
-  font-weight: 600;
-  color: var(--text-soft);
-}
-.contact-addr span {
-  display: block;
-  padding: .3rem .1rem;
-  line-height: 1.5;
-  border-bottom: 2px dashed var(--rule);
-}
-
-
-/* ==========================================================================
    Footer
    ========================================================================== */
 .foot {
@@ -1260,29 +1081,6 @@ a {
   .pub { padding: .95rem 1.05rem 1.05rem; }
   .pub-title { font-size: 1.06rem; }
 
-  .postcard { padding: 8px; }
-  .contact {
-    --stamp-w: 60px;
-    --stamp-h: 70px;
-    grid-template-columns: minmax(0, 1fr);
-    padding: 1.1rem 1.1rem 1.25rem;
-  }
-  .stamp { top: 1rem; right: 1rem; }
-  .contact::after { top: calc(1rem + 10px); right: calc(1rem + var(--stamp-w) - 30px); width: 70px; height: 34px; }
-  .postcard-msg { padding-right: 0; }
-  /* The stamp shares the top of the card with the greeting, so the greeting
-     keeps clear of it and the letter starts below it. */
-  .postcard-head { min-height: calc(var(--stamp-h) + .2rem); padding-right: calc(var(--stamp-w) + 3.2rem); }
-  .postcard-hello { font-size: 1.4rem; }
-  .postcard-addr {
-    padding: 1.15rem 0 0;
-    margin-top: 1.15rem;
-    border-left: 0;
-    border-top: 2.5px dashed var(--rule);
-  }
-  .contact-mail { font-size: .98rem; padding-right: .85rem; }
-  .contact-mail .doodle { width: 1.55rem; height: 1.55rem; }
-
   .foot { margin-top: 4rem; }
 }
 
@@ -1306,7 +1104,6 @@ a {
   .nav ul { padding-top: .2rem; padding-bottom: .2rem; }
   .nav ul a { min-height: 44px; }
   .hero-links a { min-height: 44px; }
-  .contact-mail { min-height: 44px; }
   /* The pills stay small; an invisible pad around each takes the tap. */
   .pub-link::before {
     content: "";
@@ -1337,19 +1134,19 @@ a {
    Print — the stickers stay on screen
    ========================================================================== */
 @media print {
-  .nav, .skip, .foot, .hero-sky, .hero-photo, .greeting, .stamp, .contact::after { display: none !important; }
+  .nav, .skip, .foot, .hero-sky, .hero-photo, .greeting { display: none !important; }
   body { font-size: 11pt; color: #000; background: none; }
   .hero { color: #000; background: none; padding: 0; }
   .hero::before, .hero::after { display: none; }
   .hero-inner, .main { max-width: none; padding: 0; }
   .hero-name, .hero-role, .hero-affil, .hero-tagline { color: #000; text-shadow: none; }
   .hero-portrait { box-shadow: none; transform: none; }
-  .hero-links a, .venue, .pub-link, .contact-mail, .sec-tag, .year span, .news time {
+  .hero-links a, .venue, .pub-link, .sec-tag, .year span, .news time {
     box-shadow: none;
     transform: none;
     background: none;
   }
-  .prose, .interests-card, .news-card, .pub, .postcard, .contact {
+  .prose, .interests-card, .news-card, .pub {
     border: none !important;
     box-shadow: none !important;
     background: none !important;

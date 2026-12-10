@@ -47,14 +47,13 @@
       {% if p.tagline %}<p class="hero-tagline">{{ p.tagline }}</p>{% endif %}
     </div>
 
-    {%- comment -%}
-      No address here: Contact carries it, and repeating it in the hero only
-      widened the surface a harvester can scrape.
-    {%- endcomment -%}
     <ul class="hero-links">
       {% for l in p.links %}
         <li><a href="{{ l.url }}" rel="me noopener">{{ l.name }}</a></li>
       {% endfor %}
+      {% if p.email and p.email != "" %}
+        <li>{% include email.html class="is-mail" icon="yes" label="Email" %}</li>
+      {% endif %}
       {% if p.cv and p.cv != "" %}
         <li><a class="is-cv" href="{{ p.cv | relative_url }}">CV</a></li>
       {% endif %}
@@ -67,7 +66,7 @@
   <div class="nav-inner">
     <a class="nav-brand" href="#top">{% include icon.html name="moon" %}{{ p.name }}</a>
     {%- comment -%}
-      "Papers", not "Publications", so all five fit across a phone without the
+      "Papers", not "Publications", so all four fit across a phone without the
       strip having to scroll. The section it points to keeps its full name.
     {%- endcomment -%}
     <ul>
@@ -75,7 +74,6 @@
       {% if p.interests and p.interests.size > 0 %}<li><a href="#research">Research</a></li>{% endif %}
       {% if site.data.news and site.data.news.size > 0 %}<li><a href="#news">News</a></li>{% endif %}
       <li><a href="#publications">Papers</a></li>
-      <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>

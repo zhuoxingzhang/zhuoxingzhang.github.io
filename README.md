@@ -55,8 +55,7 @@
 | 换头像                            | `images/` + `profile.yml`   | 3.7      |
 | 换页头背景照片                    | `images/` + `profile.yml`   | 3.7      |
 | 挂 CV                             | `assets/` + `profile.yml`   | 3.7      |
-| 改明信片上那段话                   | `index.html`                | 3.6      |
-| 改板块旁边的小字（"say hello" 等） | `index.html`                | 4.3      |
+| 改板块旁边的小字（"nice to meet you" 等） | `index.html`          | 4.3      |
 | 改颜色                            | `assets/css/site.css` 顶部  | 4.1      |
 | 改搜索引擎看到的网站描述            | `_config.yml`               | —        |
 
@@ -75,7 +74,7 @@
 | `title`        | 名字下面第一行（PhD in Computer Science）| —                      |
 | `department`   | 第二行，学院名                          | 只显示学校             |
 | `affiliation`  | 第二行，学校名                          | —                      |
-| `location`     | 带定位图标的那一行，也用在明信片地址里   | 那一行消失             |
+| `location`     | 带定位图标的那一行                      | 那一行消失             |
 | `greeting`     | 头像旁边的对话气泡                      | 气泡消失               |
 | `tagline`      | 黄色的一句话简介                        | 那一行消失             |
 | `photo`        | 头像贴纸                                | 显示名字首字母         |
@@ -187,17 +186,13 @@ interests:
 **印章颜色**已经配好的会议/期刊：SIGMOD 粉、VLDB 蓝、VLDBJ 紫、TKDE 黄、EAAI 绿、ADC 蜜桃色、PRICAI 橙。
 新的会议默认是蓝色，想换颜色见 5.3。
 
-### 3.6 Contact 明信片
+### 3.6 邮箱
 
-- **邮箱**：改 `profile.yml` 里的 `email`，写正常地址就行。
+- 页头那排按钮最后带信封图标的 **Email** 就是邮箱：点了会打开邮件程序，鼠标停在上面会显示地址。
+- 改 `profile.yml` 里的 `email`，写正常地址就行。
   页面上会自动做防爬虫处理：网页源码里存的是倒过来的地址，浏览器打开后再还原。
   **不要**在别的地方手写邮箱地址，不然防爬虫就白做了。
-- **地址那三行**：来自 `profile.yml` 的 `department`、`affiliation`、`location`。
-- **"Hello there!" 和下面那段话**：在 `index.html` 里找 `postcard-body`。
-  那段话里有很多 `&shy;`，这是"软连字符"，告诉浏览器"这个单词可以在这里断开并加连字符"，
-  不需要断的时候看不见。明信片是整页最窄的一栏，靠它们才能两端对齐不留大空隙。
-  改文字时，长单词最好也照样加上，例如 `col&shy;lab&shy;o&shy;ra&shy;tion`。
-- **落款**（— Zhuoxing）会自动取 `name` 的第一个词。
+- 写 `email: ""` 就不显示这个按钮。
 
 ### 3.7 头像和 CV
 
@@ -260,10 +255,10 @@ Mali 的字母比一般字体宽，同样字号下每行放的词更少，所以
 
 ### 4.3 板块旁边的小字、导航栏文字
 
-- "nice to meet you"、"what keeps me busy"、"fresh off the press"、"say hello"：
+- "nice to meet you"、"what keeps me busy"、"fresh off the press" 这些：
   在 `index.html` 里搜 `sec-sub`。
 - 导航栏里的文字在 `_includes/hero.html`。导航栏写的是 **Papers**，不是 Publications，
-  这样 375px 宽的手机能一行放下全部五项。改长了手机上就得左右滑动。
+  这样 375px 宽的手机能一行放下全部四项。改长了手机上就得左右滑动。
 
 ---
 
@@ -355,7 +350,7 @@ Mali 的字母比一般字体宽，同样字号下每行放的词更少，所以
 | 页面突然没有样式，变成白底黑字的普通网页      | CSS 文件被改名了                      | 见第 11 节第一条                                     |
 | 某篇论文里我的名字没加粗                    | 作者列表里名字写法不一致               | 必须和 `_config.yml` 的 `author_name` 完全相同        |
 | 新会议的印章是蓝色                          | 还没给它配颜色                        | 见 5.3                                              |
-| 某段文字在手机上两端对齐后空隙很大            | 那一行的长单词挤不进去                 | 改一下措辞，或者在长单词里加 `&shy;`（见 3.6）         |
+| 某段文字在手机上两端对齐后空隙很大            | 那一行的长单词挤不进去                 | 改一下措辞，或者在长单词里加 `&shy;`（软连字符）       |
 | 改坏了想回到之前的版本                      | —                                   | 在 GitHub 上打开文件点 **History**，找到之前的版本复制回来；或者用 `git revert` |
 
 ---
@@ -383,10 +378,10 @@ _config.yml             站点设置：标题、SEO 描述、自动加粗的名�
 _data/profile.yml       个人信息、About、Research 卡片、链接、邮箱
 _data/news.yml          新闻（清空则 News 板块自动隐藏）
 _data/publications.yml  论文
-index.html              页面主体：各板块的结构、明信片文字、小标题
+index.html              页面主体：各板块的结构、小标题
 _layouts/default.html   页面外壳：字体加载、页脚、几段小脚本
-_includes/hero.html     夜空页头 + 导航栏
-_includes/icon.html     手绘小图标（研究卡片、月亮、邮票……）
+_includes/hero.html     页头 + 导航栏
+_includes/icon.html     手绘小图标（研究卡片、月亮、信封……）
 _includes/email.html    防爬虫的邮箱链接
 assets/css/site.css     全部样式，颜色变量在最上面
 assets/css/style.scss   占位文件，不要删（见第 11 节）

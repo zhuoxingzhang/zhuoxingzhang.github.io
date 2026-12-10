@@ -2,7 +2,6 @@
 layout: default
 ---
 {%- assign p = site.data.profile -%}
-{%- assign first_name = p.name | split: " " | first -%}
 
 <section id="about" class="sec sec--about">
   <div class="sec-head">
@@ -110,47 +109,4 @@ layout: default
       </ol>
     </div>
   {% endfor %}
-</section>
-
-<section id="contact" class="sec sec--contact">
-  <div class="sec-head">
-    <h2 class="sec-tag">Contact</h2>
-    <p class="sec-sub">say hello</p>
-  </div>
-  <div class="postcard">
-    <div class="contact">
-      <span class="stamp" aria-hidden="true"><span class="stamp-art">{% include icon.html name="moon" %}<span class="stamp-mark">NZ</span></span></span>
-
-      <div class="postcard-msg">
-        <div class="postcard-head">
-          <p class="postcard-label" aria-hidden="true">Post card</p>
-          <p class="postcard-hello">Hello there!</p>
-        </div>
-        {%- comment -%}
-          The &shy;s mark the syllable breaks a hyphenation dictionary would
-          supply. This is the narrowest justified column on the page, and
-          hyphens: auto only works where the engine ships an English
-          dictionary — several phone browsers ship none, which left lines like
-          these gappy. A soft hyphen is honoured by every engine and invisible
-          on any line that does not break at it.
-        {%- endcomment -%}
-        <p class="postcard-body">
-          Want to talk da&shy;ta&shy;bas&shy;es, logs, or a
-          pos&shy;si&shy;ble col&shy;lab&shy;o&shy;ra&shy;tion? My inbox is
-          always open, and I'm hap&shy;py to hear from stu&shy;dents and
-          re&shy;search&shy;ers alike.
-        </p>
-        <p class="postcard-sign">&mdash; {{ first_name }}</p>
-      </div>
-
-      <div class="postcard-addr">
-        {% include email.html class="contact-mail" icon="yes" %}
-        <p class="contact-addr">
-          {% if p.department %}<span>{{ p.department }}</span>{% endif %}
-          <span>{{ p.affiliation }}</span>
-          {% if p.location %}<span>{{ p.location }}</span>{% endif %}
-        </p>
-      </div>
-    </div>
-  </div>
 </section>
