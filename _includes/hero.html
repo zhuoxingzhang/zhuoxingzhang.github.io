@@ -1,8 +1,8 @@
 {%- assign p = site.data.profile -%}
 {%- assign banner = p.banner -%}
-<header class="hero{% if banner.wide %} hero--photo{% endif %}" id="top">
-  {%- if banner.wide %}
-  <div class="hero-photo" aria-hidden="true" style="--photo-wide: url('{{ banner.wide | relative_url }}'); --photo-narrow: url('{{ banner.narrow | default: banner.wide | relative_url }}')"></div>
+<header class="hero{% if banner.photo %} hero--photo{% endif %}" id="top">
+  {%- if banner.photo %}
+  <div class="hero-photo" aria-hidden="true" style="--photo: url('{{ banner.photo | relative_url }}')"></div>
   {%- endif %}
   {%- comment -%}
     The night sky is decoration only: hidden from assistive tech, and clipped

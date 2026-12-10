@@ -13,13 +13,11 @@ email: zhuoxing.zhang@auckland.ac.nz
 # A square image works best. Leave empty to fall back to a monogram sticker.
 photo: "/images/zhuoxing.jpg"
 
-# The banner photo, in place of the night sky: `wide` for screens wider than
-# 40rem, `narrow` for phones. Remove the block to bring the night sky back.
-# The layout in site.css (.hero--photo) is tuned to these two crops, so a new
-# photo needs new crops and new numbers there.
+# The banner photo, in place of the night sky. It fills the banner with its
+# bottom edge always shown; what does not fit is trimmed off the top. Remove
+# the block to bring the night sky back.
 banner:
-  wide: "/images/banner-wide.jpg"
-  narrow: "/images/banner-narrow.jpg"
+  photo: "/images/banner.jpg"
 
 # The speech bubble next to the portrait. Leave empty to hide it.
 greeting: "Hi, I'm Zhuoxing!"

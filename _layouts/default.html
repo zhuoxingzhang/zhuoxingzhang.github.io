@@ -26,10 +26,9 @@
   {%- endcomment -%}
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
   {%- assign banner = site.data.profile.banner -%}
-  {%- if banner.wide %}
+  {%- if banner.photo %}
   {%- comment -%} The banner is a CSS background, found late; fetch it now. {%- endcomment %}
-  <link rel="preload" as="image" href="{{ banner.narrow | default: banner.wide | relative_url }}" media="(max-width: 40rem)">
-  <link rel="preload" as="image" href="{{ banner.wide | relative_url }}" media="(min-width: 40.0625rem)">
+  <link rel="preload" as="image" href="{{ banner.photo | relative_url }}">
   {%- endif %}
   <link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="alternate icon" href="{{ '/images/favicon.ico' | relative_url }}">

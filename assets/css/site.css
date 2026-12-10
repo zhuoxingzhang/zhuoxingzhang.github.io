@@ -283,33 +283,22 @@ a {
 .hero::before { background: var(--line); transform: translateY(3px); }
 .hero::after  { background: var(--night); }
 
-/* The banner photo (profile.yml → banner) in place of the night sky. It is
-   pinned to the bottom edge at full width, so its foot is never cut, and the
-   text sits in its sky: if the text needs less room the top of the sky runs
-   off, if more, the photo's own top-of-sky blue fills in above it, faded in so
-   there is no seam. The vw figures come from the crops: the wide one is the
-   whole 6240 × 4160 frame, the top of the head 2260 px (of 6240 across) above
-   its bottom edge; the narrow one is 3200 × 4160, head 2260 px above. */
-.hero--photo {
-  --sky-top: #034a99;
-  --photo-h: 66.67vw;
-  --head: 36.22vw;
-  background: none;
-}
+/* The banner photo (profile.yml → banner) in place of the night sky, under a
+   dusk tint so the text on it stays readable. The banner keeps its usual
+   height and the photo covers it with its bottom edge pinned: the foot of the
+   picture is never cut, and whatever does not fit goes off the top. */
+.hero--photo { background: none; }
 .hero--photo::after { display: none; }
 .hero--photo .hero-sky { background-image: none; }
 .hero-photo {
-  --photo: var(--photo-wide);
   position: absolute;
   inset: 0;
   background:
-    /* A light dusk behind the text, gone before it reaches his face. */
-    linear-gradient(180deg, rgba(6, 18, 52, .5), rgba(6, 18, 52, .2) calc(100% - var(--head) - 6rem), transparent calc(100% - var(--head))),
-    linear-gradient(180deg, var(--sky-top) calc(100% - var(--photo-h)), transparent calc(100% - var(--photo-h) + 5rem)),
+    linear-gradient(180deg, rgba(6, 18, 52, .55), rgba(6, 18, 52, .25)),
     /* Bottom edge level with the wave's lowest point, so only its crests
        overlap the photo. */
-    var(--photo) center calc(100% - 3px) / 100% auto no-repeat,
-    var(--sky-top);
+    var(--photo) center calc(100% - 3px) / cover no-repeat,
+    #0b2a5c;
   /* Square everywhere but the bottom, which takes the wave's curve; the ink
      copy of the wave (.hero::before) shows just below it. */
   -webkit-mask:
@@ -319,8 +308,6 @@ a {
     linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--wave-h) + 1px) no-repeat,
     var(--wave-down) 0 100% / 80px var(--wave-h) repeat-x;
 }
-/* Leave room under the links for the photo's head and shoulders. */
-.hero--photo .hero-inner { padding-bottom: calc(var(--head) + 2rem - var(--wave-h)); }
 
 .hero-sky {
   position: absolute;
@@ -1188,9 +1175,6 @@ a {
 
   .moon { width: 3.6rem; top: .9rem; }
 
-  /* Phones get the tall crop, so the photo is mostly him and the hills. */
-  .hero--photo { --photo-h: 130vw; --head: 70.63vw; }
-  .hero-photo { --photo: var(--photo-narrow); }
   .t1 { top: .9rem; left: calc(var(--col-l) + 8rem); }
   .t2 { top: auto; bottom: 7.5rem; right: calc(var(--col-r) + .2rem); }
   .t3 { bottom: 1.4rem; right: calc(var(--col-r) + .6rem); }

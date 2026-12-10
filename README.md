@@ -204,10 +204,11 @@ interests:
 - **换头像**：把新图片（最好是正方形）放进 `images/`，然后改
   `profile.yml`：`photo: "/images/新文件名.jpg"`。
   写 `photo: ""` 会改成显示名字首字母。
-- **页头背景照片**：`profile.yml` 里的 `banner` 指向两张裁好的图，
-  `wide` 给电脑和平板，`narrow` 给手机。整段 `banner` 删掉就变回深蓝色夜空。
-  换别的照片不只是换文件名：`site.css` 里 `.hero--photo` 那几个 `vw`
-  数字是按这两张图的比例和头顶位置算的，换照片要重新裁图、重新算。
+- **页头背景照片**：`profile.yml` 里的 `banner: photo:` 指向一张横图，
+  铺满页头，照片底边永远完整显示，放不下的部分从上面裁掉。
+  上面盖了一层淡淡的暗色，让文字看得清，深浅在 `site.css` 的 `.hero-photo` 里调。
+  图片最好先缩到 2400 像素宽左右再放进 `images/`。
+  整段 `banner` 删掉就变回深蓝色夜空。
   相机原图（`images/DSCF*.JPG`）已写进 `.gitignore`，不会被传上网站。
 - **挂 CV**：把 PDF 存成 `assets/cv.pdf`，然后改
   `profile.yml`：`cv: "/assets/cv.pdf"`。链接按钮最后会多出一个 CV。
