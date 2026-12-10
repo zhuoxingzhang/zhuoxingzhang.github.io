@@ -53,6 +53,7 @@
 | 加/删页头的链接按钮（Scholar 等）  | `_data/profile.yml`         | 3.1      |
 | 换邮箱                            | `_data/profile.yml`         | 3.6      |
 | 换头像                            | `images/` + `profile.yml`   | 3.7      |
+| 换页头背景照片                    | `images/` + `profile.yml`   | 3.7      |
 | 挂 CV                             | `assets/` + `profile.yml`   | 3.7      |
 | 改明信片上那段话                   | `index.html`                | 3.6      |
 | 改板块旁边的小字（"say hello" 等） | `index.html`                | 4.3      |
@@ -63,7 +64,7 @@
 
 ## 3. 各部分内容怎么改
 
-### 3.1 页头（深蓝色夜空那块）
+### 3.1 页头（最上面带照片的那块）
 
 全部在 `_data/profile.yml`：
 
@@ -78,6 +79,7 @@
 | `greeting`     | 头像旁边的对话气泡                      | 气泡消失               |
 | `tagline`      | 黄色的一句话简介                        | 那一行消失             |
 | `photo`        | 头像贴纸                                | 显示名字首字母         |
+| `banner`       | 页头背景照片                            | 变回深蓝色夜空         |
 | `links`        | 一排彩色按钮                            | —                      |
 | `cv`           | 按钮最后多一个 CV                       | 不显示 CV 按钮         |
 
@@ -202,6 +204,11 @@ interests:
 - **换头像**：把新图片（最好是正方形）放进 `images/`，然后改
   `profile.yml`：`photo: "/images/新文件名.jpg"`。
   写 `photo: ""` 会改成显示名字首字母。
+- **页头背景照片**：`profile.yml` 里的 `banner` 指向两张裁好的图，
+  `wide` 给电脑和平板，`narrow` 给手机。整段 `banner` 删掉就变回深蓝色夜空。
+  换别的照片不只是换文件名：`site.css` 里 `.hero--photo` 那几个 `vw`
+  数字是按这两张图的比例和头顶位置算的，换照片要重新裁图、重新算。
+  相机原图（`images/DSCF*.JPG`）已写进 `.gitignore`，不会被传上网站。
 - **挂 CV**：把 PDF 存成 `assets/cv.pdf`，然后改
   `profile.yml`：`cv: "/assets/cv.pdf"`。链接按钮最后会多出一个 CV。
 

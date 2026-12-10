@@ -283,6 +283,41 @@ a {
 .hero::before { background: var(--line); transform: translateY(3px); }
 .hero::after  { background: var(--night); }
 
+/* The banner photo (profile.yml → banner) in place of the night sky. It is
+   pinned to the bottom edge at full width, and the text sits in its sky; any
+   height the text needs beyond the photo is the photo's own top-of-sky blue,
+   faded in so there is no seam. The vw figures come from the crops: the wide
+   one is 6240 × 3300, with the top of the head 1400 px (of 6240 across) above
+   its bottom edge; the narrow one is 2500 × 3300, head 1400 px above. */
+.hero--photo {
+  --sky-top: #034a99;
+  --photo-h: 52.88vw;
+  --head: 22.44vw;
+  background: none;
+}
+.hero--photo::after { display: none; }
+.hero--photo .hero-sky { background-image: none; }
+.hero-photo {
+  --photo: var(--photo-wide);
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(6, 18, 52, .5), rgba(6, 18, 52, .2) 45%, transparent 70%),
+    linear-gradient(180deg, var(--sky-top) calc(100% - var(--photo-h)), transparent calc(100% - var(--photo-h) + 5rem)),
+    var(--photo) center bottom / 100% auto no-repeat,
+    var(--sky-top);
+  /* Square everywhere but the bottom, which takes the wave's curve; the ink
+     copy of the wave (.hero::before) shows just below it. */
+  -webkit-mask:
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--wave-h) + 1px) no-repeat,
+    var(--wave-down) 0 100% / 80px var(--wave-h) repeat-x;
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--wave-h) + 1px) no-repeat,
+    var(--wave-down) 0 100% / 80px var(--wave-h) repeat-x;
+}
+/* Leave room under the links for the photo's head and shoulders. */
+.hero--photo .hero-inner { padding-bottom: calc(var(--head) + 2rem - var(--wave-h)); }
+
 .hero-sky {
   position: absolute;
   inset: 0 0 var(--wave-h);
@@ -1148,6 +1183,10 @@ a {
   .hero-links a { padding: .3rem .85rem; font-size: .95rem; }
 
   .moon { width: 3.6rem; top: .9rem; }
+
+  /* Phones get the tall crop, so the photo is mostly him and the hills. */
+  .hero--photo { --photo-h: 132vw; --head: 56vw; }
+  .hero-photo { --photo: var(--photo-narrow); }
   .t1 { top: .9rem; left: calc(var(--col-l) + 8rem); }
   .t2 { top: auto; bottom: 7.5rem; right: calc(var(--col-r) + .2rem); }
   .t3 { bottom: 1.4rem; right: calc(var(--col-r) + .6rem); }
@@ -1257,7 +1296,7 @@ a {
    Print — the stickers stay on screen
    ========================================================================== */
 @media print {
-  .nav, .skip, .foot, .hero-sky, .greeting, .stamp, .contact::after { display: none !important; }
+  .nav, .skip, .foot, .hero-sky, .hero-photo, .greeting, .stamp, .contact::after { display: none !important; }
   body { font-size: 11pt; color: #000; background: none; }
   .hero { color: #000; background: none; padding: 0; }
   .hero::before, .hero::after { display: none; }

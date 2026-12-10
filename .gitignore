@@ -6,3 +6,7 @@ Gemfile.lock
 vendor/
 .DS_Store
 Thumbs.db
+
+# Camera originals: too big to publish, and they carry EXIF. Web-sized crops
+# live next to them (banner-wide.jpg, banner-narrow.jpg).
+images/DSCF*.JPG

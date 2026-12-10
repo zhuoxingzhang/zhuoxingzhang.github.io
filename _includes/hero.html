@@ -1,5 +1,9 @@
 {%- assign p = site.data.profile -%}
-<header class="hero" id="top">
+{%- assign banner = p.banner -%}
+<header class="hero{% if banner.wide %} hero--photo{% endif %}" id="top">
+  {%- if banner.wide %}
+  <div class="hero-photo" aria-hidden="true" style="--photo-wide: url('{{ banner.wide | relative_url }}'); --photo-narrow: url('{{ banner.narrow | default: banner.wide | relative_url }}')"></div>
+  {%- endif %}
   {%- comment -%}
     The night sky is decoration only: hidden from assistive tech, and clipped
     by .hero so nothing in it can widen the page.
