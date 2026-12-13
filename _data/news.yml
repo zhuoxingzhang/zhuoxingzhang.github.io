@@ -12,6 +12,11 @@
 #     text: Free HTML allowed, e.g. <a href="...">a link</a>.
 # ---------------------------------------------------------------
 
+- date: 2026-12
+  text: >-
+    <em>3NF Synthesis Optimized for Distributions of Update Frequencies</em>
+    has been accepted to <strong>SIGMOD 2027</strong>.
+
 - date: 2026-11
   text: >-
     I've successfully defended my <strong>PhD thesis</strong> at the University

@@ -17,6 +17,13 @@
 #       - {name: Code, url: "https://github.com/..."}
 # ---------------------------------------------------------------
 
+- title: 3NF Synthesis Optimized for Distributions of Update Frequencies
+  authors: Zhuoxing Zhang, Sebastian Link
+  venue: SIGMOD
+  venue_full: Proceedings of the ACM on Management of Data
+  year: 2027
+  type: conference
+
 - title: A Graph-based File-level Anomaly Detection Framework for System Logs
   authors: Yanni Tang, Wenjing Xiong, Zhuoxing Zhang, Kaiqi Zhao, Jiamou Liu, Kui Liu, Wu Chen
   venue: EAAI
