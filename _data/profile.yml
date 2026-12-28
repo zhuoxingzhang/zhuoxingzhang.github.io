@@ -31,22 +31,21 @@ tagline: Relational databases by day, system-log detective by night.
 about:
   - >-
     I recently completed my PhD in Computer Science at the University of
-    Auckland. I work on two puzzles: how to design relational databases that stay correct
-    without costing a fortune to update, and how to catch the anomalies hiding
-    in system logs.
+    Auckland. I work on data you can trust: databases that stay correct without
+    costing a fortune to update, and models that catch the anomalies hiding in
+    system logs.
   - >-
-    Textbooks tell you to reach Third Normal Form, or Boyce-Codd where you can,
-    but not how to choose among the many schemata that qualify. I make that
-    choice measurable. Counting the minimal keys and functional dependencies a
-    schema exhibits exposes a concrete trade-off between how many ways an
-    entity can be addressed and how much work each update costs, and my mixed
-    covers hand as much of a constraint set as possible to the keys that
-    database systems already enforce natively.
+    My PhD began with a question that textbooks leave open: among the many
+    schemata that reach the same normal form, which one should you pick? I
+    showed how to measure the difference, by counting the keys and dependencies
+    each one has to maintain. I now ask similar questions beyond relational
+    tables: for graphs, for incomplete data, and for the databases behind AI
+    applications.
   - >-
-    I also discover constraints hidden in data, and build graph-based models
-    that find anomalies in system logs, down to the file level and including
-    anomalies never seen in training. My work has appeared at SIGMOD and VLDB,
-    and in TKDE, the VLDB Journal and EAAI.
+    On the other side of my work, I build graph-based models that read system
+    logs and spot anomalies, including kinds never seen in training. My papers
+    have been published at venues such as SIGMOD, VLDB, the VLDB Journal and
+    TKDE.
 
 # The Research card: one line each, in order. `icon` picks the doodle used as
 # its bullet: database | key | sparkle | log (see README for the rest).
