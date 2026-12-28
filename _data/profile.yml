@@ -38,8 +38,8 @@ about:
     My PhD began with a question that textbooks leave open: among the many
     schemata that reach the same normal form, which one should you pick? I
     showed how to measure the difference, by counting the keys and dependencies
-    each one has to maintain. I now ask similar questions beyond relational
-    tables: for graphs, for incomplete data, and for databases that serve AI.
+    each one has to maintain. I now bring the same way of
+    thinking to newer kinds of data and systems.
   - >-
     On the other side of my work, I build graph-based models that read system
     logs and spot anomalies, including kinds never seen in training. My papers
@@ -52,16 +52,15 @@ about:
 interests:
   - icon: database
     text: >-
-      <strong>Database design</strong>: good schemata for relational,
-      graph and incomplete data.
+      <strong>Database design</strong>: choosing schemata that fit the data
+      and the way it is used.
   - icon: key
     text: >-
       <strong>Data integrity</strong>: finding the rules data should obey, and
       enforcing them cheaply.
   - icon: sparkle
     text: >-
-      <strong>Databases and AI</strong>: data management for AI, and AI that
-      helps design databases.
+      <strong>Databases and AI</strong>: making the two work better together.
   - icon: log
     text: >-
       <strong>Anomaly detection</strong>: spotting what goes wrong in
