@@ -39,8 +39,7 @@ about:
     schemata that reach the same normal form, which one should you pick? I
     showed how to measure the difference, by counting the keys and dependencies
     each one has to maintain. I now ask similar questions beyond relational
-    tables: for graphs, for incomplete data, and for the databases behind AI
-    applications.
+    tables: for graphs, for incomplete data, and for databases that serve AI.
   - >-
     On the other side of my work, I build graph-based models that read system
     logs and spot anomalies, including kinds never seen in training. My papers
@@ -53,20 +52,20 @@ about:
 interests:
   - icon: database
     text: >-
-      <strong>Database design</strong>: what makes a good schema, for
-      relational, graph and incomplete data alike.
+      <strong>Database design</strong>: good schemata for relational,
+      graph and incomplete data.
   - icon: key
     text: >-
-      <strong>Data integrity</strong>: discovering the rules that data should
-      obey, and enforcing them at low cost.
+      <strong>Data integrity</strong>: finding the rules data should obey, and
+      enforcing them cheaply.
   - icon: sparkle
     text: >-
-      <strong>Databases and AI</strong>: managing data for AI, such as vector
-      search, and using AI to help people design databases.
+      <strong>Databases and AI</strong>: data management for AI, and AI that
+      helps design databases.
   - icon: log
     text: >-
-      <strong>Anomaly detection</strong>: learning from logs and graphs to spot
-      when software systems go wrong.
+      <strong>Anomaly detection</strong>: spotting what goes wrong in
+      software, from logs and graphs.
 
 # Shown as colourful buttons in the banner. Delete or add entries as needed.
 links:
