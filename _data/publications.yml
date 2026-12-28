@@ -24,6 +24,13 @@
   year: 2027
   type: conference
 
+- title: "DynLogGAN: Adversarial Dynamic Graph Learning for Log Anomaly Detection"
+  authors: Yanni Tang, Zhuoxing Zhang, Zhangyue He, Yiyuan Zhang, Jiamou Liu, Mingyue Zhang, Wu Chen
+  venue: ESWA
+  venue_full: Expert Systems with Applications
+  year: 2027
+  type: journal
+
 - title: A Graph-based File-level Anomaly Detection Framework for System Logs
   authors: Yanni Tang, Wenjing Xiong, Zhuoxing Zhang, Kaiqi Zhao, Jiamou Liu, Kui Liu, Wu Chen
   venue: EAAI

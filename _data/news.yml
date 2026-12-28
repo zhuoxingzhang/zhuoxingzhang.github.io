@@ -14,6 +14,11 @@
 
 - date: 2026-12
   text: >-
+    <em>DynLogGAN: Adversarial Dynamic Graph Learning for Log Anomaly
+    Detection</em> has been accepted to <strong>ESWA</strong>.
+
+- date: 2026-12
+  text: >-
     <em>3NF Synthesis Optimized for Distributions of Update Frequencies</em>
     has been accepted to <strong>SIGMOD 2027</strong>.
 
