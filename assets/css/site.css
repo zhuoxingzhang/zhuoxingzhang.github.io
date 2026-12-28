@@ -61,7 +61,9 @@
   --mint:   #93e2c0;  --mint-deep:   #2fb383;
   --lilac:  #cbb6ff;  --lilac-deep:  #8f6cf0;
   --peach:  #ffc49e;  --peach-deep:  #f2874a;
-  --orange: #ffb561;
+  --orange: #ffa552;
+  --coral:  #ff8f7f;
+  --lime:   #c4e86b;
 
   --font-display: "Fredoka Variable", "Fredoka", ui-rounded, "Arial Rounded MT Bold",
                   system-ui, sans-serif;
@@ -938,9 +940,10 @@ a {
   line-height: 1;
   border: 2.5px solid var(--line);
 }
-/* Venues as rubber stamps, one ink per venue. */
+/* Venues as rubber stamps, one ink per venue and no ink used twice.
+   Cream means the venue has no colour of its own yet. */
 .venue {
-  --c: var(--sky);
+  --c: var(--cream);
   font-weight: 700;
   letter-spacing: .04em;
   color: var(--on-color);
@@ -954,8 +957,8 @@ a {
 .venue--tkde   { --c: var(--yellow); }
 .venue--eaai   { --c: var(--mint); }
 .venue--eswa   { --c: var(--orange); }
-.venue--adc    { --c: var(--peach); }
-.venue--pricai { --c: var(--orange); }
+.venue--adc    { --c: var(--coral); }
+.venue--pricai { --c: var(--lime); }
 .award {
   font-weight: 700;
   color: var(--on-color);
