@@ -49,25 +49,25 @@ about:
     and in TKDE, the VLDB Journal and EAAI.
 
 # The Research card: one line each, in order. `icon` picks the doodle used as
-# its bullet: database | key | search | log (see README for the rest).
+# its bullet: database | key | sparkle | log (see README for the rest).
 # HTML is allowed; <strong> marks the phrase a skimming eye should catch.
 interests:
   - icon: database
     text: >-
-      <strong>Normal forms by the numbers</strong>: choosing among 3NF and BCNF
-      schemata by counting their minimal keys and functional dependencies.
+      <strong>Database design</strong>: what makes a good schema, for
+      relational, graph and incomplete data alike.
   - icon: key
     text: >-
-      <strong>Mixed covers</strong> that let the keys a database already
-      enforces do most of the integrity work.
-  - icon: search
+      <strong>Data integrity</strong>: discovering the rules that data should
+      obey, and enforcing them at low cost.
+  - icon: sparkle
     text: >-
-      <strong>Dependency discovery</strong>: finding the rules a dataset
-      actually satisfies, such as cross joins.
+      <strong>Databases and AI</strong>: managing data for AI, such as vector
+      search, and using AI to help people design databases.
   - icon: log
     text: >-
-      <strong>Log anomaly detection</strong> with graph models, down to the
-      file level and to anomalies never seen in training.
+      <strong>Anomaly detection</strong>: learning from logs and graphs to spot
+      when software systems go wrong.
 
 # Shown as colourful buttons in the banner. Delete or add entries as needed.
 links:
